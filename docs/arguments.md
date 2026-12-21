@@ -87,6 +87,25 @@ And from the command line:
     invoke(copy, args=['foo.txt', 'usr/david/foo.txt', 'usr/mitsuko/foo.txt'])
 ```
 
+```{admonition} Optional arguments before a required variadic
+:class: warning
+
+   Do not declare an optional argument before a required variadic argument.
+   The variadic argument consumes all remaining values, so the parser cannot
+   tell whether a value belongs to the earlier optional argument or to the
+   variadic one. Click rejects this declaration with a `TypeError` while
+   building the parser. Use an {ref}`option <options>` instead.
+```
+
+```{admonition} Optional arguments before an optional variadic
+:class: note
+
+   This is allowed, but it can be surprising: the earlier optional argument
+   consumes the first value when present, and the variadic argument receives
+   the rest. Prefer a required fixed argument before the variadic one, or use
+   an option for the optional value.
+```
+
 ```{admonition} Note on Handling Files
 :class: note
 
